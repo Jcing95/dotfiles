@@ -1,11 +1,10 @@
 {
   services.adguardhome = {
     enable = true;
-    port = 3380;
-    host = "0.0.0.0";
     mutableSettings = false;
     settings = {
       schema_version = 33;
+      http.address = "0.0.0.0:3380";
       dns = {
         bind_hosts = [ "0.0.0.0" ];
         port = 53;
