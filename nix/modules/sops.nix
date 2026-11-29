@@ -21,8 +21,6 @@ in
     secrets."obsidian/couchdb-user" = {};
     secrets."obsidian/couchdb-password" = {};
     secrets."mosquitto/passwd" = {};
-    secrets."telegram/bot-token" = {};
-    secrets."telegram/allowed-user-id" = {};
     secrets."immich/postgres-password" = {};
     secrets."utopia/session-secret" = {};
     secrets."utopia/postgres-password" = {};
