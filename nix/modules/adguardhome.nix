@@ -16,6 +16,11 @@
       filtering = {
         rewrites = [
           { domain = "*.jcing.de"; answer = "192.168.0.121"; enabled = true; }
+          # Public site: resolve via Cloudflare on the LAN too, since Traefik's
+          # websecure entrypoint has no route or valid cert for it ("A"/"AAAA"
+          # keep the upstream records).
+          { domain = "utopia.jcing.de"; answer = "A"; enabled = true; }
+          { domain = "utopia.jcing.de"; answer = "AAAA"; enabled = true; }
         ];
       };
     };
