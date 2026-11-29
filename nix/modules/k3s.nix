@@ -300,6 +300,20 @@ in
         --namespace=immich \
         --from-file=POSTGRES_PASSWORD=${config.sops.secrets."immich/postgres-password".path} \
         --dry-run=client -o yaml | kubectl apply -f -
+
+      until kubectl get namespace utopia 2>/dev/null; do sleep 2; done
+      kubectl create secret generic utopia-app \
+        --namespace=utopia \
+        --from-file=SESSION_SECRET=${config.sops.secrets."utopia/session-secret".path} \
+        --from-file=POSTGRES_PASSWORD=${config.sops.secrets."utopia/postgres-password".path} \
+        --dry-run=client -o yaml | kubectl apply -f -
+      # The utopia-camp image is private on ghcr.io.
+      kubectl create secret docker-registry ghcr-pull \
+        --namespace=utopia \
+        --docker-server=ghcr.io \
+        --docker-username=Jcing95 \
+        --docker-password="$(cat ${config.sops.secrets."utopia/pull-token".path})" \
+        --dry-run=client -o yaml | kubectl apply -f -
     '';
     serviceConfig = {
       Type = "oneshot";

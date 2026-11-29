@@ -24,6 +24,9 @@ in
     secrets."telegram/bot-token" = {};
     secrets."telegram/allowed-user-id" = {};
     secrets."immich/postgres-password" = {};
+    secrets."utopia/session-secret" = {};
+    secrets."utopia/postgres-password" = {};
+    secrets."utopia/pull-token" = {};
   };
 
   # Derive age key from SSH host key for standalone sops CLI usage
