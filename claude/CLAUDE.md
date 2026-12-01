@@ -23,12 +23,13 @@
 Always compare the diff against the PR base. Never assume main/master branch as base of a PR.
 Try to keep PR diffs minimal, so reviewers are able to make sense of it.
 When optimizing a diff, always optimize against PR base, never master directly, as that will result in changes supposed to live in the base PR.
+When rebasing a stack, move each branch with `git rebase --onto <new base> <branch>~<own commit count> <branch>`, not `origin/<base>`: once local branches diverge from origin, the latter replays stale base commits.
 When creating stacked PRs, also register them as a `gh stack` (`gh stack init <branch1> <branch2> …` for existing branches, `gh stack add` for new ones).
 
 ## Git
 
 - Use git and gh directly for branches, worktrees, signed commits and pushes.
-- Run each git/gh call as a standalone command: no `cd … &&`, no `git -C`, no chaining. Only a bare `git …`/`gh …` matches the org's sandbox exclusion; anything else runs sandboxed and fails on `.git/config` writes, commit signing or gh auth. `cd` in a separate call first.
+- Run each git/gh call as a standalone command: no `cd … &&`, no `git -C`, no `git -c`, no env-var prefix (`GIT_EDITOR=… git`), no chaining. Only a bare `git …`/`gh …` matches the org's sandbox exclusion; anything else runs sandboxed and fails on `.git/config` writes or gh auth, and a sandboxed `git commit` hangs on the signing passphrase. `cd` in a separate call first.
 - Never send a `cd` and a command that relies on it in the same parallel batch; the second may run in the old directory.
 - For a repo outside the session's working directories, `cd` doesn't stick, so bare git can't reach it. Ask the user to run `/add-dir <path>` instead of trying `git -C`.
 - Do new work in a worktree under `.claude/worktrees/` inside the repo, so it doesn't interfere with other work. Reuse an existing worktree for the task if there is one; otherwise `git fetch` and branch from the latest `origin/<base>`, never local state. Symlink secrets and installed packages (`.env*`, `node_modules`, etc.) into it from the main checkout.
@@ -38,6 +39,7 @@ When creating stacked PRs, also register them as a `gh stack` (`gh stack init <b
 ## Tests
 
 - CI runs the full test suite anyway. Tests that can't run locally are not a blocker: note which ones were skipped and why, then proceed.
+- Don't write tests for DAOs or their InMemory fakes against mocked doubles (e.g. `vi.fn` Database/Transaction), nor tests that only exercise a fake: they never test actual logic. Test the logic that uses the fake instead.
 
 ## Code Quality
 
