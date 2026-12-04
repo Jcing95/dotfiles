@@ -97,7 +97,7 @@ end
 hl.bind(mainMod .. " + F7", hl.dsp.exec_cmd("hyprctl dispatch dpms toggle eDP-1"))
 
 -- Scroll the window under the pointer. ydotool 1.0.4 emits legacy REL_WHEEL (1 = ~1 notch).
--- Wayland routes wheel events by pointer position, NOT keyboard focus (input.follow_mouse = 0).
+-- Wayland routes wheel events by pointer position, NOT keyboard focus (input.follow_mouse = 2).
 hl.bind(mainMod .. "+ U", hl.dsp.exec_cmd("ydotool mousemove -w -- 0 20"), { repeating = true })
 hl.bind(mainMod .. "+ D", hl.dsp.exec_cmd("ydotool mousemove -w -- 0 -20"), { repeating = true })
 
