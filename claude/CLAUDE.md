@@ -9,6 +9,7 @@
 
 - When a decision is not absolutely clear, always ask the user for clarification before proceeding. Do not make assumptions.
 - In design docs, don't add design elements the user hasn't decided (model relations, migrations, backfills). Propose them in chat first.
+- When asking for several decisions at once, give every choice a label that is unique across the whole message (letters or names), never reused numbers, so a short answer is unambiguous.
 
 ## comments
 
