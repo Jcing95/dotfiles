@@ -88,5 +88,27 @@ in
     eval "$(${pkgs.fnm}/bin/fnm env --use-on-cd --version-file-strategy=recursive --corepack-enabled --shell zsh)"
   '';
 
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    includes = [ "${config.home.homeDirectory}/.colima/ssh_config" ];
+    matchBlocks = {
+      "*" = {
+        addKeysToAgent = "yes";
+        identityFile = "~/.ssh/id_ed25519";
+        extraOptions.UseKeychain = "yes";
+      };
+      lab = {
+        hostname = "192.168.0.121";
+        user = "jcing";
+        port = 22420;
+        controlMaster = "auto";
+        controlPath = "~/.ssh/sockets/%r@%h:%p";
+        controlPersist = "10m";
+      };
+      "lab.jcing.de".proxyCommand = "cloudflared access ssh --hostname %h";
+    };
+  };
+
   programs.home-manager.enable = true;
 }
