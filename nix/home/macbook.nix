@@ -92,21 +92,21 @@ in
     enable = true;
     enableDefaultConfig = false;
     includes = [ "${config.home.homeDirectory}/.colima/ssh_config" ];
-    matchBlocks = {
+    settings = {
       "*" = {
-        addKeysToAgent = "yes";
-        identityFile = "~/.ssh/id_ed25519";
-        extraOptions.UseKeychain = "yes";
+        AddKeysToAgent = "yes";
+        UseKeychain = "yes";
+        IdentityFile = "~/.ssh/id_ed25519";
       };
       lab = {
-        hostname = "192.168.0.121";
-        user = "jcing";
-        port = 22420;
-        controlMaster = "auto";
-        controlPath = "~/.ssh/sockets/%r@%h:%p";
-        controlPersist = "10m";
+        HostName = "192.168.0.121";
+        User = "jcing";
+        Port = 22420;
+        ControlMaster = "auto";
+        ControlPath = "~/.ssh/sockets/%r@%h:%p";
+        ControlPersist = "10m";
       };
-      "lab.jcing.de".proxyCommand = "cloudflared access ssh --hostname %h";
+      "lab.jcing.de".ProxyCommand = "cloudflared access ssh --hostname %h";
     };
   };
 
