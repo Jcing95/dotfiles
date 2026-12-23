@@ -42,16 +42,17 @@ in
           "on-timeout" = "brightnessctl -sd rgb:kbd_backlight set 0";
           "on-resume" = "brightnessctl -rd rgb:kbd_backlight";
         }
+        # Lock before DPMS off: hyprlock started on a powered-off output never draws.
+        # 5min: lock screen
+        {
+          timeout = 300;
+          "on-timeout" = "loginctl lock-session";
+        }
         # 5.5min: DPMS off
         {
           timeout = 330;
           "on-timeout" = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
           "on-resume" = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })' && brightnessctl -r";
-        }
-        # 10min: lock screen
-        {
-          timeout = 600;
-          "on-timeout" = "loginctl lock-session";
         }
         # 15min: suspend
         {
