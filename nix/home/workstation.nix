@@ -68,7 +68,8 @@ EOF
         # loginctl lock-session) so the key passphrase must be re-entered after unlock.
         lock_cmd = "SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh ssh-add -D 2>/dev/null; pidof hyprlock || hyprlock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
+        # A plain "on" can leave the output without frames after suspend; a full cycle recovers it.
+        after_sleep_cmd = "sleep 1; hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'; sleep 1; hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
       };
 
       listener = [
