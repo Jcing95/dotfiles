@@ -12,6 +12,8 @@ in
   home.file.".config/hypr/host.lua".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/hypr/laptop.lua";
 
   home.packages = with pkgs; [
+    bolt-launcher
+    runelite
   ];
 
   home.pointerCursor.size = 24;
