@@ -94,7 +94,7 @@ for i = 1, 10 do
 end
 
 -- Toggle laptop display
-hl.bind(mainMod .. " + F7", hl.dsp.exec_cmd("hyprctl dispatch dpms toggle eDP-1"))
+hl.bind(mainMod .. " + F7", hl.dsp.dpms({ action = "toggle", monitor = "eDP-1" }))
 
 -- Scroll the window under the pointer. ydotool 1.0.4 emits legacy REL_WHEEL (1 = ~1 notch).
 -- Wayland routes wheel events by pointer position, NOT keyboard focus (input.follow_mouse = 2).

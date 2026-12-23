@@ -25,7 +25,7 @@ in
 
   programs.zsh.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake $DOTFILES/nix#$(hostname)";
-    os-gc = "sudo nix-env --delete-generations old && nix-collect-garbage -d";
+    os-gc = "nix-collect-garbage -d && sudo nix-collect-garbage -d && sudo /run/current-system/bin/switch-to-configuration boot";
     secrets = "sudo -E sops";
     k = "kubectl";
   };
@@ -33,6 +33,7 @@ in
   home.file.".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/waybar";
   home.file.".config/hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/hypr/hyprland.lua";
   home.file.".config/hypr/config".source       = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/hypr/config";
+  home.file.".config/hypr/hyprlock.conf".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/hypr/config/hyprlock.conf";
   home.file.".config/dunst".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/dunst";
 
   home.pointerCursor = {

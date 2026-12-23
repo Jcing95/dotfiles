@@ -21,6 +21,7 @@
     nwg-look
     wlsunset
     brightnessctl
+    playerctl
     wl-clipboard
     pwvucontrol
     libnotify

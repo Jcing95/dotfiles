@@ -5,7 +5,7 @@
 
   services.goxlr-utility = {
     enable = true;
-    autoStart.xdg = true;  # Disable XDG autostart, we use systemd instead
+    autoStart.xdg = false;
   };
 
   systemd.user.services = {

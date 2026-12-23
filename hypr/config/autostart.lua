@@ -7,6 +7,6 @@
 -- that graphical-session.target actually activates.
 hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- awww-daemon")
-    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/random-wallpaper.sh")
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/config/scripts/random-wallpaper.sh")
     hl.exec_cmd("uwsm app -- nm-applet --indicator")
 end)
