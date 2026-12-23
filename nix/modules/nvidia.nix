@@ -7,12 +7,6 @@
   boot.kernelModules = [ "nvidia" ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Only cursor fix needed system-wide, Intel handles everything else by default
-  environment.variables = {
-    WLR_NO_HARDWARE_CURSORS = "1";
-    AQ_NO_HARDWARE_CURSORS = "1";
-  };
-
   # NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
 
