@@ -1,5 +1,4 @@
-# NVIDIA GPU configuration (for laptop with Intel + NVIDIA in Offload Mode)
-# Intel is primary, NVIDIA only used when explicitly requested via nvidia-offload
+# NVIDIA GPU configuration for the Intel + NVIDIA laptop
 { config, pkgs, ... }:
 
 {
@@ -19,7 +18,6 @@
       powerManagement.enable = true;
       powerManagement.finegrained = false;
 
-      # Sync mode: both GPUs always on — needed for Jellyfin NVENC transcoding
       prime = {
         sync.enable = true;
 

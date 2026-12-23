@@ -16,3 +16,6 @@ result-*
 
 # fonts uuid
 fonts/.uuid
+
+# Claude Code skill trash
+claude/skills/.trash/

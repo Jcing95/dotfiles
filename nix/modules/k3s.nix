@@ -2,7 +2,6 @@
 { config, pkgs, lib, ... }:
 
 let
-  # TODO: Update this to your private repo URL
   argocdRepoUrl = "git@github.com:Jcing95/homelab-charts.git";
 in
 {

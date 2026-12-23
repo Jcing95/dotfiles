@@ -65,15 +65,6 @@ let
   # schedule is a systemd OnCalendar expression; mode is agent or run; arg is the
   # agent's prompt or the shell command.
   jobs = {
-    flake-update = {
-      schedule = "Mon 09:00";
-      cwd = dotfiles;
-      mode = "agent";
-      # One line on purpose: this ends up verbatim in a systemd ExecStart, and unit
-      # file values cannot span lines.
-      arg = "Run `nix flake update` in nix/, then `nixos-rebuild build --flake nix/#lab` to check the result builds. Summarise what moved and anything that broke. Do not switch and do not commit.";
-    };
-
     k3s-health = {
       schedule = "daily";
       cwd = config.home.homeDirectory;
