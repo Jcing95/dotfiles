@@ -21,13 +21,13 @@
   },
   "sandbox": {
     "network": {
-      "allowLocalBinding": true,
       "allowedDomains": [
         "github.com",
         "*.github.com",
         "*.githubusercontent.com",
         "*.blob.core.windows.net"
-      ]
+      ],
+      "allowLocalBinding": true
     },
     "excludedCommands": [
       "gh *"
@@ -35,6 +35,5 @@
   },
   "effortLevel": "high",
   "tui": "fullscreen",
-  "theme": "dark",
-  "skipAutoPermissionPrompt": true
+  "theme": "dark"
 }
